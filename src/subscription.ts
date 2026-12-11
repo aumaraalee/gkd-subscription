@@ -4,7 +4,7 @@ import categories from './categories';
 import globalGroups from './globalGroups';
 
 export default defineGkdSubscription({
-  // 订阅 ID：随机大数，避免与现有订阅冲突
+  // 订阅 ID：随机大数，避免与现有订阅冲突（CI 自动递增版本）
   id: 402074110,
   name: 'aumaraalee 的订阅',
   version: 1,
