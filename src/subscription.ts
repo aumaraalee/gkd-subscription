@@ -9,7 +9,10 @@ export default defineGkdSubscription({
   name: 'aumaraalee 的订阅',
   version: 1,
   author: 'aumaraalee',
-  checkUpdateUrl: './gkd.version.json5',
+  // 版本检测地址：用绝对地址锁定到 5 分钟缓存的 ghproxy 源
+  // 避免 jsdelivr 的 12 小时 S3 缓存导致下拉刷新提示「暂无更新」
+  checkUpdateUrl:
+    'https://ghproxy.net/https://raw.githubusercontent.com/aumaraalee/gkd-subscription/main/dist/gkd.version.json5',
   supportUri: 'https://github.com/aumaraalee/gkd-subscription',
   categories,
   globalGroups,
