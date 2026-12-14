@@ -12,15 +12,22 @@ export default defineGkdApp({
     {
       key: 0,
       name: '开屏广告',
-      // 开屏只在启动阶段出现，限定 10 秒窗口避免误触应用内「跳过」
-      matchTime: 10000,
-      actionMaximum: 2,
+      // 开屏只在启动阶段出现，限定 15 秒窗口避免误触应用内「跳过」
+      matchTime: 15000,
+      // 主动轮询，兜底 WebView / 自绘开屏不触发无障碍事件的情况
+      forcedTime: 10000,
+      // 从根节点匹配：倒计时数字是事件节点，「跳过」按钮常是它的兄弟节点
+      matchRoot: true,
+      priorityTime: 5000,
+      actionMaximum: 3,
+      actionCd: 500,
       resetMatch: 'app',
       actionCdKey: 0,
       actionMaximumKey: 0,
       rules: [
         {
           key: 0,
+          fastQuery: true,
           matches: '[text*="跳过"][text.length<10][visibleToUser=true]',
         },
         {

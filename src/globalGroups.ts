@@ -14,15 +14,33 @@ export default defineGkdGlobalGroups([
     name: '开屏广告',
     // 优先匹配，避免被其它规则抢先
     order: -100,
-    // 前 10 秒内生效，每个 App 最多点 2 次
-    matchTime: 10000,
-    actionMaximum: 2,
+    // 匹配窗口放宽到 15 秒：
+    //   冷启动 + 广告延迟下发时，10 秒窗口可能在广告出现前就已到期
+    matchTime: 15000,
+    // 主动轮询屏幕节点 10 秒：
+    //   部分开屏是 WebView / 自绘渲染，不触发 onAccessibilityEvent，
+    //   只能靠定时主动查询才能发现「跳过」按钮
+    forcedTime: 10000,
+    // 每次匹配都从根节点开始：
+    //   倒计时数字每秒变化，事件节点是那个数字 TextView，
+    //   而「跳过」按钮通常是它的兄弟节点 —— 从事件节点向下遍历必然失败。
+    //   这是「倒计时到 3 秒才触发」的最主要原因。
+    matchRoot: true,
+    // 前 5 秒作为优先级规则，避免开屏规则被 App 内其它规则组阻塞
+    priorityTime: 5000,
+    // 最多点 3 次：首次命中可能落在不可点的倒计时文字上，需要重试
+    actionMaximum: 3,
+    // 缩短冷却，让第一次点击未生效后能更快重试
+    actionCd: 500,
     resetMatch: 'app',
     actionCdKey: 0,
     actionMaximumKey: 0,
     rules: [
       {
         key: 0,
+        // 走 Android 的 findAccessibilityNodeInfosByText 快速查找，
+        // 配合 matchRoot 避免全树遍历太慢错过倒计时窗口
+        fastQuery: true,
         matches: '[text*="跳过"][text.length<10][visibleToUser=true]',
       },
       {
