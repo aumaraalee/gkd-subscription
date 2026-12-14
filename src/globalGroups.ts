@@ -67,6 +67,9 @@ export default defineGkdGlobalGroups([
       { id: 'com.netease.mail', enable: false },
       { id: 'com.autonavi.minimap', enable: false },
       { id: 'com.tencent.map', enable: false },
+      // 荣耀音乐：系统预装应用，开屏用荣耀广告 SDK（tv_operation_skip / hiad_skip_text），
+      // 全局规则匹配不到这些无文本控件，改用专属规则
+      { id: 'com.hihonor.cloudmusic', enable: false },
     ],
   },
 ]);
