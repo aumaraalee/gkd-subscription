@@ -105,7 +105,7 @@ export default defineGkdApp({
       activityIds: ['com.xunmeng.pinduoduo.activity.NewPageActivity'],
       rules: [
         {
-          key: undefined,
+          key: 0,
           matches:
             'View[childCount=1] > Button[id=null][text="关闭弹窗"][clickable=true]',
         },
@@ -117,12 +117,12 @@ export default defineGkdApp({
       activityIds: ['com.xunmeng.pinduoduo.ui.activity.HomeActivity'],
       rules: [
         {
-          key: undefined,
+          key: 0,
           matches:
             '@TextView[id=null][clickable=true] + Image[id=null][text="webp"]',
         },
         {
-          key: undefined,
+          key: 1,
           matches:
             '@TextView[id=null][clickable=true] + View > Image[text="webp"]',
         },

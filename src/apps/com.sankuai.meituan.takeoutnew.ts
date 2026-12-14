@@ -12,7 +12,7 @@ export default defineGkdApp({
       resetMatch: 'app',
       rules: [
         {
-          key: undefined,
+          key: 0,
           matches:
             '[id="com.sankuai.meituan.takeoutnew:id/wm_upgrade_force_cancel"]',
         },
@@ -24,7 +24,7 @@ export default defineGkdApp({
       activityIds: 'com.sankuai.waimai.platform.mach.dialog.DynamicDialog',
       rules: [
         {
-          key: undefined,
+          key: 0,
           matches: '@[desc="关闭"][clickable=true] > ImageView',
         },
       ],

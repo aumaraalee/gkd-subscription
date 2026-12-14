@@ -9,9 +9,7 @@ export default defineGkdApp({
       key: 1,
       name: '更新弹窗',
       activityIds: 'com.huawei.android.launcher.unihome.UniHomeLauncher',
-      rules: [
-        { key: undefined, matches: '@[text="以后再说"] +2 [text="立即更新"]' },
-      ],
+      rules: [{ key: 0, matches: '@[text="以后再说"] +2 [text="立即更新"]' }],
     },
   ],
 });

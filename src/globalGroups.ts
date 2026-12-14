@@ -47,6 +47,8 @@ export default defineGkdGlobalGroups([
       { id: 'com.tencent.androidqqmail', enable: false },
       { id: 'com.citiccard.mobilebank', enable: false },
       { id: 'com.netease.mail', enable: false },
+      { id: 'com.autonavi.minimap', enable: false },
+      { id: 'com.tencent.map', enable: false },
     ],
   },
 ]);

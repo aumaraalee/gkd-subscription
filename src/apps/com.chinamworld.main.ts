@@ -11,7 +11,7 @@ export default defineGkdApp({
       activityIds: 'com.ccb.start.view.startdialog.StartDialogActivity',
       rules: [
         {
-          key: undefined,
+          key: 0,
           matches:
             '[id="com.chinamworld.main:id/indicator_container_container"] + [id="com.chinamworld.main:id/close"]',
         },

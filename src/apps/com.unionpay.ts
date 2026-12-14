@@ -55,7 +55,7 @@ export default defineGkdApp({
       actionMaximum: 1,
       rules: [
         {
-          key: undefined,
+          key: 0,
           matches:
             '[id="com.unionpay:id/container"] + [id="com.unionpay:id/image"][clickable=true]',
         },

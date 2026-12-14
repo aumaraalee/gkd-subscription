@@ -39,9 +39,7 @@ export default defineGkdApp({
       name: '更新弹窗',
       actionMaximum: 1,
       resetMatch: 'app',
-      rules: [
-        { key: undefined, matches: '@[text="以后再说"] + [text="优先体验"]' },
-      ],
+      rules: [{ key: 0, matches: '@[text="以后再说"] + [text="优先体验"]' }],
     },
     {
       key: 2,
@@ -124,7 +122,7 @@ export default defineGkdApp({
       activityIds: 'com.dragon.read.reader.ui.ReaderActivity',
       rules: [
         {
-          key: undefined,
+          key: 0,
           matches:
             'TextView[text="广告"] +2 Button[id="com.dragon.read:id/close"]',
         },

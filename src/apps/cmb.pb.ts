@@ -10,9 +10,7 @@ export default defineGkdApp({
       name: '朝朝宝-广告弹窗',
       activityIds:
         'cmb.pb.app.h5container.webviewcontainer.PBWebContainerActivity',
-      rules: [
-        { key: undefined, matches: '[id="cover-img"] + [text="关闭推荐"]' },
-      ],
+      rules: [{ key: 0, matches: '[id="cover-img"] + [text="关闭推荐"]' }],
     },
   ],
 });
